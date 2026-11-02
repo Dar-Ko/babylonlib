@@ -7,13 +7,15 @@
 #    chmod +x KCollectIndexFiles.sh
 #    ./KCollectIndexFiles.sh [directory]
 # .DESCRIPTION
-#    Searches recursively for files matching the pattern *_NNIndex.tsv 
-#    where NN is a two-digit number.
+#    Searches recursively for files matching the pattern *_NNIndex.tsv
+#    where NN is a number
 #    Creates a timestamped directory in the temporary folder /tmp/.
 #    Preserves directory structure when copying files.
 #    Shows progress as files are copied
 #    Provides a summary at the end with total count and location
-
+# .NOTES
+#    Date:    2026-11-01
+#    Version: %VERSION-HASH%
 
 # Set the source directory (current directory by default)
 SOURCE_DIR="${1:-.}"
@@ -63,7 +65,7 @@ while IFS= read -r -d '' file; do
     else
         echo "[ERROR] Failed to copy: $file" >&2
     fi
-done < <(find "$SOURCE_DIR" -type f -name '*_[0-9][0-9]Index.tsv' -print0)
+done < <(find "$SOURCE_DIR" -type f -regex '.*_[0-9]+Index\.tsv' -print0)
 
 echo ""
 echo "--------------------------------------------------"
