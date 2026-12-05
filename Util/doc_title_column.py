@@ -1,7 +1,7 @@
 #.SYNOPSIS
 #    Displays the document metadata in the Caja file manager List View.
 #.DESCRIPTION
-#    Browses the working directory for ceratain file types and extracts
+#    Browses the working directory for certain file types and extracts
 #    the embedded metadata title from them. The extracted title is displayed in
 #    a new column in Caja's List View.
 #    The supported file types are: .pdf, .docx, .odt, .jpg, .jpeg, .png, .tif,
